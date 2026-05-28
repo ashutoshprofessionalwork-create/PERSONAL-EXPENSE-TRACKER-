@@ -16,7 +16,7 @@ def EXPENSE_TRACKER():
     op=int(input("ENTER YOUR DESIRED OPERATION : "))
     #adding amount in waller / no currency written only int
     if op==1: 
-      ADD_INCOME=int(input("ENTER YOUR AMOUNT TO ADD IN WALLET🤑🤑 : "))
+      ADD_INCOME=float(input("ENTER YOUR AMOUNT TO ADD IN WALLET🤑🤑 : "))
       WALLET=ADD_INCOME+WALLET
       print(f"YOUR WALLET BALENCE IS {WALLET} : ")
       print("\n")
@@ -24,7 +24,7 @@ def EXPENSE_TRACKER():
       EXPENSE_TRACKER()
     #adding spending and item_spend in empty list for record  
     elif op==2:
-      SPENDING=int(input("TOTAL SPENDING ON THE ITEM : "))
+      SPENDING=float(input("TOTAL SPENDING ON THE ITEM (AMOUNT) : "))
       ITEM_SPEND=input("ENTER NAME OF ITEM : ")
       SP.append(SPENDING)
       ITEM.append(ITEM_SPEND)
@@ -38,6 +38,14 @@ def EXPENSE_TRACKER():
        print(f"your spending with each item : ")
        print(SP)
        print(ITEM)
+       l=0
+       x=0
+       for i in SP:
+          x=x+i
+       l=len(SP)
+       avg=x/l
+       print(f"AVERAGE SPENDING AMOUNT : {avg}")   
+    
        print("\n")
        print("REOPENING THE MAIN MENU \n")
        EXPENSE_TRACKER()
