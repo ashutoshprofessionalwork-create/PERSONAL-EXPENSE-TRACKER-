@@ -26,10 +26,13 @@ def EXPENSE_TRACKER():
     elif op==2:
       SPENDING=float(input("TOTAL SPENDING ON THE ITEM (AMOUNT) : "))
       ITEM_SPEND=input("ENTER NAME OF ITEM : ")
-      SP.append(SPENDING)
-      ITEM.append(ITEM_SPEND)
-      WALLET=WALLET-SPENDING
-      print(f"REMAINING WALLET BALANCE {WALLET}.")
+      if WALLET-SPENDING>=0:
+         SP.append(SPENDING)
+         ITEM.append(ITEM_SPEND)
+         WALLET=WALLET-SPENDING
+         print(f"REMAINING WALLET BALANCE {WALLET}.")
+      else:
+         print("INSUFFICIENT BALANCE IN YOUR WALLET")
       print("\n")
       print("REOPENING THE MAIN MENU \n")
       EXPENSE_TRACKER()
@@ -45,7 +48,7 @@ def EXPENSE_TRACKER():
        l=len(SP)
        avg=x/l
        print(f"AVERAGE SPENDING AMOUNT : {avg}")   
-    
+       print(f"REMAINING WALLET BALANCE : {WALLET}")
        print("\n")
        print("REOPENING THE MAIN MENU \n")
        EXPENSE_TRACKER()
